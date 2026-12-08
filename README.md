@@ -6,7 +6,7 @@
 
 ## Запуск через виртуальное окружение
 
-### Windows PowerShell #
+### Windows PowerShell#
 
 ```powershell
 python -m venv .venv
