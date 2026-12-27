@@ -1,10 +1,14 @@
 FROM python:3.12-slim
 
-WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+WORKDIR /app
 
-EXPOSE 8888 5000
+COPY requirements-docker.txt .
+RUN pip install --no-cache-dir -r requirements-docker.txt
 
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
+COPY src/clean.py ./src/clean.py
+
+# Данные и секреты в образ не копируются. ./data монтируется при запуске.
+CMD ["python", "src/clean.py"]
